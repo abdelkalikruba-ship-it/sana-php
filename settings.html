@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Sana - Settings</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#4C9A7A", // Muted Green
+              "primary-accent": "#FF7F50", // Coral Orange
+              "secondary-accent": "#FFDAB9", // Peach Puff
+              "background-light": "#FDFBF7",
+              "background-dark": "#1A2421",
+              "text-primary-light": "#36454F",
+              "text-primary-dark": "#E0E0E0",
+              "text-secondary-light": "#6E7A83",
+              "text-secondary-dark": "#A9A9A9",
+              "card-light": "#FFFFFF",
+              "card-dark": "#25312D",
+              "border-light": "#F3EAE2",
+              "border-dark": "#36453F",
+              "positive-light": "#4C9A7A",
+              "positive-dark": "#5DBE99",
+            },
+            fontFamily: {
+              display: ["Lexend", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+              lg: "0.75rem",
+              xl: "1rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      .material-symbols-outlined.fill {
+        font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+    </style>
+  </head>
+  <body class="bg-[#FFF8F5] font-['Inter']">
+    <div class="flex min-h-screen">
+      <!-- SideNavBar -->
+      <aside
+        class="w-64 flex-shrink-0 bg-[#FFF8F5] p-6 border-r border-[#F5B895]/30"
+      >
+        <div class="flex flex-col justify-between h-full">
+          <div class="flex flex-col gap-8">
+            <div class="flex items-center gap-4">
+              <a href="index3.html">
+                <div class="size-6 text-primary">
+                  <svg
+                    fill="none"
+                    viewBox="0 0 48 48"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      clip-rule="evenodd"
+                      d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z"
+                      fill="currentColor"
+                      fill-rule="evenodd"
+                    ></path>
+                  </svg>
+                </div>
+              </a>
+              <h1
+                class="text-2xl font-bold text-text-primary-light dark:text-text-primary-dark"
+              >
+                Sana
+              </h1>
+            </div>
+            <div class="flex flex-col gap-4">
+              <div class="flex gap-3">
+                <div
+                  class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12"
+                  data-alt="User profile picture"
+                  style="
+                    background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAhtyyFeCdaRl_ZnwW37W0_DHmIfiHHQDk4gyFXlY31NVMiQ5tY2t9AC_gTwGeFRT19r4X5ObAaxoEiZoHJyGF50aiB2NIm4SeuCxjOGJgQP1L0OsnqpJLWx462cejFl4busXN-18n3_98l8oFqtDs1wr4BisQmGMJ_42FHcdF9Dm-s67mAKargjE1MdJTKD9ikRzftC06CX0jR3kkUBi7pAZYioIO7IDQliUDKXtNEmJboGeuzjzoN8AUkY5-vNJrB76Pk6Q_q2Q');
+                  "
+                ></div>
+                <div class="flex flex-col justify-center">
+                  <h2
+                    class="text-[#333333] text-base font-medium leading-normal"
+                  >
+                    Alex Doe
+                  </h2>
+                  <p class="text-gray-500 text-sm font-normal leading-normal">
+                    University of Waterloo
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2 pt-4">
+                <a
+                  class="flex items-center gap-3 px-3 py-2 rounded-lg bg-[#A8D5BA]/30"
+                  href="#"
+                >
+                  <span class="material-symbols-outlined fill text-[#333333]"
+                    >person</span
+                  >
+                  <p class="text-[#333333] text-sm font-medium leading-normal">
+                    Profile
+                  </p>
+                </a>
+                <a
+                  class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-[#A8D5BA]/20"
+                  href="#"
+                >
+                  <span class="material-symbols-outlined text-[#333333]"
+                    >notifications</span
+                  >
+                  <p class="text-[#333333] text-sm font-medium leading-normal">
+                    Notifications
+                  </p>
+                </a>
+                <a
+                  class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-[#A8D5BA]/20"
+                  href="#"
+                >
+                  <span class="material-symbols-outlined text-[#333333]"
+                    >lock</span
+                  >
+                  <p class="text-[#333333] text-sm font-medium leading-normal">
+                    Privacy &amp; Security
+                  </p>
+                </a>
+                <a
+                  class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-[#A8D5BA]/20"
+                  href="#"
+                >
+                  <span class="material-symbols-outlined text-[#333333]"
+                    >tune</span
+                  >
+                  <p class="text-[#333333] text-sm font-medium leading-normal">
+                    General
+                  </p>
+                </a>
+              </div>
+            </div>
+          </div>
+          <form method="POST" action="php/logout.php" style="width: 100%">
+            <button
+              type="submit"
+              class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#F5B895] text-[#333333] text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#F5B895]/80"
+            >
+              <span class="truncate">Log Out</span>
+            </button>
+          </form>
+        </div>
+      </aside>
+      <!-- Main Content -->
+      <main class="flex-1 p-8 overflow-y-auto">
+        <div class="max-w-4xl mx-auto">
+          <!-- PageHeading -->
+          <div class="flex flex-wrap justify-between gap-3 pb-8">
+            <div class="flex min-w-72 flex-col gap-2">
+              <p
+                class="text-[#333333] text-4xl font-bold leading-tight tracking-tight"
+              >
+                Profile Settings
+              </p>
+              <p class="text-gray-500 text-base font-normal leading-normal">
+                Manage your personal information and account settings.
+              </p>
+            </div>
+          </div>
+          <!-- Profile/Account Section -->
+          <div
+            class="bg-white rounded-xl border border-[#F5B895]/30 shadow-sm mb-8"
+          >
+            <h2
+              class="text-[#333333] text-xl font-bold leading-tight tracking-[-0.015em] px-6 py-4 border-b border-[#F5B895]/30"
+            >
+              Personal Information
+            </h2>
+            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <label class="flex flex-col">
+                <p
+                  class="text-[#333333] text-sm font-medium leading-normal pb-2"
+                >
+                  Full Name
+                </p>
+                <input
+                  class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#333333] focus:outline-0 focus:ring-2 focus:ring-[#A8D5BA] border border-gray-300 bg-white h-12 placeholder:text-gray-400 px-4 text-base font-normal leading-normal"
+                  placeholder="Alex Doe"
+                  value="Alex Doe"
+                />
+              </label>
+              <label class="flex flex-col">
+                <p
+                  class="text-[#333333] text-sm font-medium leading-normal pb-2"
+                >
+                  Email Address
+                </p>
+                <input
+                  class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#333333] focus:outline-0 focus:ring-2 focus:ring-[#A8D5BA] border border-gray-300 bg-white h-12 placeholder:text-gray-400 px-4 text-base font-normal leading-normal"
+                  placeholder="alex.doe@university.com"
+                  value="alex.doe@university.com"
+                />
+              </label>
+              <label class="flex flex-col">
+                <p
+                  class="text-[#333333] text-sm font-medium leading-normal pb-2"
+                >
+                  University
+                </p>
+                <input
+                  class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#333333] focus:outline-0 focus:ring-2 focus:ring-[#A8D5BA] border border-gray-300 bg-white h-12 placeholder:text-gray-400 px-4 text-base font-normal leading-normal"
+                  placeholder="University of Waterloo"
+                  value="University of Waterloo"
+                />
+              </label>
+              <label class="flex flex-col">
+                <p
+                  class="text-[#333333] text-sm font-medium leading-normal pb-2"
+                >
+                  Campus
+                </p>
+                <select
+                  class="form-select flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#333333] focus:outline-0 focus:ring-2 focus:ring-[#A8D5BA] border border-gray-300 bg-white h-12 placeholder:text-gray-400 px-4 text-base font-normal leading-normal"
+                >
+                  <option>Main Campus</option>
+                  <option>Satellite Campus A</option>
+                  <option>Satellite Campus B</option>
+                </select>
+              </label>
+              <label class="flex flex-col">
+                <p
+                  class="text-[#333333] text-sm font-medium leading-normal pb-2"
+                >
+                  Year of Study
+                </p>
+                <select
+                  class="form-select flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#333333] focus:outline-0 focus:ring-2 focus:ring-[#A8D5BA] border border-gray-300 bg-white h-12 placeholder:text-gray-400 px-4 text-base font-normal leading-normal"
+                >
+                  <option>1st Year</option>
+                  <option selected="">2nd Year</option>
+                  <option>3rd Year</option>
+                  <option>4th Year</option>
+                  <option>Graduate Studies</option>
+                </select>
+              </label>
+            </div>
+            <div
+              class="flex flex-col sm:flex-row justify-between items-center gap-4 px-6 py-4 bg-[#FFF8F5] rounded-b-xl border-t border-[#F5B895]/30"
+            >
+              <div class="flex gap-4">
+                <button
+                  class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-transparent text-[#F5B895] text-sm font-bold leading-normal border-2 border-[#F5B895] hover:bg-[#F5B895]/10"
+                >
+                  <span class="truncate">Change Password</span>
+                </button>
+                <button
+                  class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-transparent text-red-500 text-sm font-bold leading-normal border-2 border-red-500 hover:bg-red-500/10"
+                >
+                  <span class="truncate">Delete Account</span>
+                </button>
+              </div>
+              <button
+                class="flex w-full sm:w-auto min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-[#A8D5BA] text-[#333333] text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#A8D5BA]/80"
+              >
+                <span class="truncate">Save Changes</span>
+              </button>
+            </div>
+          </div>
+          <!-- Notifications Section -->
+          <div
+            class="bg-white rounded-xl border border-[#F5B895]/30 shadow-sm mb-8"
+          >
+            <h2
+              class="text-[#333333] text-xl font-bold leading-tight tracking-[-0.015em] px-6 py-4 border-b border-[#F5B895]/30"
+            >
+              Notifications
+            </h2>
+            <div class="p-6 space-y-6">
+              <div>
+                <h3 class="text-[#333333] text-base font-semibold mb-3">
+                  Notification Channels
+                </h3>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <p class="text-gray-600">Push Notifications</p>
+                    <label
+                      class="relative inline-flex items-center cursor-pointer"
+                    >
+                      <input
+                        checked=""
+                        class="sr-only peer"
+                        type="checkbox"
+                        value=""
+                      />
+                      <div
+                        class="w-11 h-6 bg-gray-200 rounded-full peer peer-focus:ring-2 peer-focus:ring-[#A8D5BA] peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#A8D5BA]"
+                      ></div>
+                    </label>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <p class="text-gray-600">Email Notifications</p>
+                    <label
+                      class="relative inline-flex items-center cursor-pointer"
+                    >
+                      <input class="sr-only peer" type="checkbox" value="" />
+                      <div
+                        class="w-11 h-6 bg-gray-200 rounded-full peer peer-focus:ring-2 peer-focus:ring-[#A8D5BA] peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#A8D5BA]"
+                      ></div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <hr class="border-[#F5B895]/30" />
+              <div>
+                <h3 class="text-[#333333] text-base font-semibold mb-3">
+                  Activity Preferences
+                </h3>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <p class="text-gray-600">New Chat Messages</p>
+                    <label
+                      class="relative inline-flex items-center cursor-pointer"
+                    >
+                      <input
+                        checked=""
+                        class="sr-only peer"
+                        type="checkbox"
+                        value=""
+                      />
+                      <div
+                        class="w-11 h-6 bg-gray-200 rounded-full peer peer-focus:ring-2 peer-focus:ring-[#A8D5BA] peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#A8D5BA]"
+                      ></div>
+                    </label>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <p class="text-gray-600">Video Call Reminders</p>
+                    <label
+                      class="relative inline-flex items-center cursor-pointer"
+                    >
+                      <input
+                        checked=""
+                        class="sr-only peer"
+                        type="checkbox"
+                        value=""
+                      />
+                      <div
+                        class="w-11 h-6 bg-gray-200 rounded-full peer peer-focus:ring-2 peer-focus:ring-[#A8D5BA] peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#A8D5BA]"
+                      ></div>
+                    </label>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <p class="text-gray-600">Session Summaries</p>
+                    <label
+                      class="relative inline-flex items-center cursor-pointer"
+                    >
+                      <input class="sr-only peer" type="checkbox" value="" />
+                      <div
+                        class="w-11 h-6 bg-gray-200 rounded-full peer peer-focus:ring-2 peer-focus:ring-[#A8D5BA] peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#A8D5BA]"
+                      ></div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Privacy & Security Section -->
+          <div class="bg-white rounded-xl border border-[#F5B895]/30 shadow-sm">
+            <h2
+              class="text-[#333333] text-xl font-bold leading-tight tracking-[-0.015em] px-6 py-4 border-b border-[#F5B895]/30"
+            >
+              Privacy &amp; Security
+            </h2>
+            <div class="p-6 space-y-6">
+              <div class="flex items-start justify-between">
+                <div>
+                  <h3 class="text-[#333333] text-base font-semibold">
+                    Share Anonymized Data
+                  </h3>
+                  <p class="text-gray-500 text-sm max-w-lg">
+                    Help improve our AI by allowing us to use your anonymized
+                    conversation data for research and development. Your
+                    personal information is always removed.
+                  </p>
+                </div>
+                <label
+                  class="relative inline-flex items-center cursor-pointer flex-shrink-0 mt-1"
+                >
+                  <input
+                    checked=""
+                    class="sr-only peer"
+                    type="checkbox"
+                    value=""
+                  />
+                  <div
+                    class="w-11 h-6 bg-gray-200 rounded-full peer peer-focus:ring-2 peer-focus:ring-[#A8D5BA] peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#A8D5BA]"
+                  ></div>
+                </label>
+              </div>
+              <hr class="border-[#F5B895]/30" />
+              <div class="flex items-start justify-between">
+                <div>
+                  <h3 class="text-[#333333] text-base font-semibold">
+                    AI Emotion Detection
+                  </h3>
+                  <p class="text-gray-500 text-sm max-w-lg">
+                    Allow Sana to analyze your voice tone and facial expressions
+                    during calls to provide more empathetic and relevant
+                    support.
+                  </p>
+                  <a
+                    class="text-sm font-medium text-[#A8D5BA] hover:underline"
+                    href="#"
+                    >Learn more about how this works</a
+                  >
+                </div>
+                <label
+                  class="relative inline-flex items-center cursor-pointer flex-shrink-0 mt-1"
+                >
+                  <input class="sr-only peer" type="checkbox" value="" />
+                  <div
+                    class="w-11 h-6 bg-gray-200 rounded-full peer peer-focus:ring-2 peer-focus:ring-[#A8D5BA] peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#A8D5BA]"
+                  ></div>
+                </label>
+              </div>
+              <hr class="border-[#F5B895]/30" />
+              <div>
+                <h3 class="text-[#333333] text-base font-semibold mb-3">
+                  Session History
+                </h3>
+                <div class="flex gap-4">
+                  <button
+                    class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-transparent text-[#333333] text-sm font-bold leading-normal border border-gray-300 hover:bg-gray-50"
+                  >
+                    <span class="truncate">View History</span>
+                  </button>
+                  <button
+                    class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-transparent text-[#333333] text-sm font-bold leading-normal border border-gray-300 hover:bg-gray-50"
+                  >
+                    <span class="truncate">Clear History</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

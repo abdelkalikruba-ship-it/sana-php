@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Sana - Resources &amp; Support</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#4DB6AC", // Soft Teal
+              "background-light": "#F9F9F9",
+              "background-dark": "#101817",
+              "text-light": "#111816",
+              "text-dark": "#E0E0E0",
+              "text-muted-light": "#5f736e",
+              "text-muted-dark": "#a0b5b1",
+              "border-light": "#e0e0e0",
+              "border-dark": "#2a3b38",
+              "card-light": "#ffffff",
+              "card-dark": "#1a2c29",
+              accent: "#FFDAB9", // Soft Peach
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+              lg: "1rem",
+              xl: "1.5rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark"
+  >
+    <div
+      class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden"
+    >
+      <div class="layout-container flex h-full grow flex-col">
+        <header
+          class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-4 sm:px-6 lg:px-10 py-3 bg-card-light dark:bg-card-dark sticky top-0 z-50"
+        >
+          <div class="flex items-center gap-4">
+            <a href="index3.html">
+              <div class="size-6 text-primary">
+                <svg
+                  fill="none"
+                  viewBox="0 0 48 48"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    clip-rule="evenodd"
+                    d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z"
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                  ></path>
+                </svg>
+              </div>
+            </a>
+            <h1
+              class="text-2xl font-bold text-text-primary-light dark:text-text-primary-dark"
+            >
+              Sana
+            </h1>
+          </div>
+          <div class="hidden md:flex flex-1 justify-center items-center gap-9">
+            <a
+              class="text-sm font-medium leading-normal text-text-muted-light dark:text-text-muted-dark hover:text-text-light dark:hover:text-text-dark"
+              href="#"
+              >Chat with Sana</a
+            >
+            <a
+              class="text-sm font-medium leading-normal text-text-muted-light dark:text-text-muted-dark hover:text-text-light dark:hover:text-text-dark"
+              href="#"
+              >Dashboard</a
+            >
+            <a class="text-sm font-bold leading-normal text-primary" href="#"
+              >Resources</a
+            >
+            <a
+              class="text-sm font-medium leading-normal text-text-muted-light dark:text-text-muted-dark hover:text-text-light dark:hover:text-text-dark"
+              href="#"
+              >Profile</a
+            >
+          </div>
+          <div class="flex items-center gap-4">
+            <button
+              class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5"
+            >
+              <span
+                class="material-symbols-outlined text-text-muted-light dark:text-text-muted-dark"
+                >dark_mode</span
+              >
+            </button>
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+              data-alt="User profile picture with abstract shapes"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCnZUJZdCmz3XRaFwF_yRKOv7Uynq3CpMVP0x11EGs-gmpPqcciMOBn2Iiqjvrmh-RynnNF7fW4_YQ4_TGGvGqdQ398Zsdmyvh9Zh3cXZsMrTrixS9UwAluo4-lp2nl1qQNxcHZL7J2mqRq34DesHdLBd-hxw2Hhp3aWl00ZzLpBmFTA4UqS2_nlTwCBYCyzMLrGLok5GB2pJyZYE97YrhwxPIkE--dButxZdHdwohmGvMN9RXCpKMjUPUgYqwWE7miXsNEDcfP7g');
+              "
+            ></div>
+          </div>
+        </header>
+        <main class="px-4 sm:px-6 lg:px-10 flex flex-1 justify-center py-5">
+          <div class="layout-content-container flex flex-col max-w-4xl flex-1">
+            <!-- Page Heading -->
+            <div class="flex flex-wrap justify-between gap-3 p-4">
+              <div class="flex min-w-72 flex-col gap-3">
+                <p
+                  class="text-text-light dark:text-text-dark text-4xl font-black leading-tight tracking-[-0.033em]"
+                >
+                  Resources &amp; Support
+                </p>
+                <p
+                  class="text-text-muted-light dark:text-text-muted-dark text-base font-normal leading-normal"
+                >
+                  Find curated articles, answers to common questions, and links
+                  to university support services.
+                </p>
+              </div>
+            </div>
+            <!-- Search Bar -->
+            <div class="px-4 py-3">
+              <label class="flex flex-col min-w-40 h-14 w-full">
+                <div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+                  <div
+                    class="text-text-muted-light dark:text-text-muted-dark flex border-none bg-card-light dark:bg-card-dark items-center justify-center pl-4 rounded-l-lg border-r-0"
+                  >
+                    <span class="material-symbols-outlined">search</span>
+                  </div>
+                  <input
+                    class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light dark:text-text-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-card-light dark:bg-card-dark h-full placeholder:text-text-muted-light dark:placeholder:text-text-muted-dark px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal"
+                    placeholder="Search for articles and FAQs"
+                    value=""
+                  />
+                </div>
+              </label>
+            </div>
+            <!-- Tabs -->
+            <div
+              class="pb-3 sticky top-[69px] bg-background-light dark:bg-background-dark z-40"
+            >
+              <div
+                class="flex border-b border-border-light dark:border-border-dark px-4 gap-8"
+              >
+                <a
+                  class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-primary pb-[13px] pt-4"
+                  href="#"
+                >
+                  <p
+                    class="text-sm font-bold leading-normal tracking-[0.015em]"
+                  >
+                    Curated Articles
+                  </p>
+                </a>
+                <a
+                  class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-text-muted-light dark:text-text-muted-dark hover:text-text-light dark:hover:text-text-dark pb-[13px] pt-4"
+                  href="#"
+                >
+                  <p
+                    class="text-sm font-bold leading-normal tracking-[0.015em]"
+                  >
+                    FAQs
+                  </p>
+                </a>
+                <a
+                  class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-text-muted-light dark:text-text-muted-dark hover:text-text-light dark:hover:text-text-dark pb-[13px] pt-4"
+                  href="#"
+                >
+                  <p
+                    class="text-sm font-bold leading-normal tracking-[0.015em]"
+                  >
+                    University Support
+                  </p>
+                </a>
+              </div>
+            </div>
+            <!-- Articles Section -->
+            <section>
+              <h2
+                class="text-text-light dark:text-text-dark text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5"
+              >
+                Managing Stress
+              </h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 px-4">
+                <!-- Resource Card 1 -->
+                <a
+                  class="group flex flex-col gap-4 rounded-xl p-6 bg-card-light dark:bg-card-dark border border-transparent hover:border-primary/50 transition-all duration-300"
+                  href="#"
+                >
+                  <div class="flex items-center gap-4">
+                    <div
+                      class="flex items-center justify-center size-12 rounded-lg bg-primary/20 text-primary"
+                    >
+                      <span class="material-symbols-outlined"
+                        >self_improvement</span
+                      >
+                    </div>
+                    <h3
+                      class="text-lg font-bold text-text-light dark:text-text-dark"
+                    >
+                      5-Minute Mindfulness Exercises
+                    </h3>
+                  </div>
+                  <p
+                    class="text-text-muted-light dark:text-text-muted-dark text-sm"
+                  >
+                    Quick exercises to help you find calm and focus during a
+                    busy day.
+                  </p>
+                </a>
+                <!-- Resource Card 2 -->
+                <a
+                  class="group flex flex-col gap-4 rounded-xl p-6 bg-card-light dark:bg-card-dark border border-transparent hover:border-primary/50 transition-all duration-300"
+                  href="#"
+                >
+                  <div class="flex items-center gap-4">
+                    <div
+                      class="flex items-center justify-center size-12 rounded-lg bg-primary/20 text-primary"
+                    >
+                      <span class="material-symbols-outlined">school</span>
+                    </div>
+                    <h3
+                      class="text-lg font-bold text-text-light dark:text-text-dark"
+                    >
+                      How to Cope with Exam Pressure
+                    </h3>
+                  </div>
+                  <p
+                    class="text-text-muted-light dark:text-text-muted-dark text-sm"
+                  >
+                    Strategies to manage stress and anxiety during exam periods.
+                  </p>
+                </a>
+              </div>
+            </section>
+            <section>
+              <h2
+                class="text-text-light dark:text-text-dark text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-8"
+              >
+                Well-being &amp; Habits
+              </h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 px-4">
+                <!-- Resource Card 3 -->
+                <a
+                  class="group flex flex-col gap-4 rounded-xl p-6 bg-card-light dark:bg-card-dark border border-transparent hover:border-primary/50 transition-all duration-300"
+                  href="#"
+                >
+                  <div class="flex items-center gap-4">
+                    <div
+                      class="flex items-center justify-center size-12 rounded-lg bg-primary/20 text-primary"
+                    >
+                      <span class="material-symbols-outlined"
+                        >local_fire_department</span
+                      >
+                    </div>
+                    <h3
+                      class="text-lg font-bold text-text-light dark:text-text-dark"
+                    >
+                      Recognizing and Preventing Burnout
+                    </h3>
+                  </div>
+                  <p
+                    class="text-text-muted-light dark:text-text-muted-dark text-sm"
+                  >
+                    Learn the signs of burnout and how to build resilience
+                    against it.
+                  </p>
+                </a>
+                <!-- Resource Card 4 -->
+                <a
+                  class="group flex flex-col gap-4 rounded-xl p-6 bg-card-light dark:bg-card-dark border border-transparent hover:border-primary/50 transition-all duration-300"
+                  href="#"
+                >
+                  <div class="flex items-center gap-4">
+                    <div
+                      class="flex items-center justify-center size-12 rounded-lg bg-primary/20 text-primary"
+                    >
+                      <span class="material-symbols-outlined">groups</span>
+                    </div>
+                    <h3
+                      class="text-lg font-bold text-text-light dark:text-text-dark"
+                    >
+                      Dealing with Social Anxiety
+                    </h3>
+                  </div>
+                  <p
+                    class="text-text-muted-light dark:text-text-muted-dark text-sm"
+                  >
+                    Tips for navigating social situations and building
+                    confidence.
+                  </p>
+                </a>
+              </div>
+            </section>
+            <!-- Disclaimer -->
+            <div class="mt-12 px-4 text-center">
+              <p
+                class="text-xs text-text-muted-light dark:text-text-muted-dark"
+              >
+                Disclaimer: Sana is an AI support tool and not a substitute for
+                professional medical advice. If you are in a crisis, please
+                contact emergency services or a mental health professional.
+              </p>
+            </div>
+            <!-- Footer -->
+            <footer
+              class="mt-16 border-t border-border-light dark:border-border-dark py-8 px-4"
+            >
+              <div
+                class="flex flex-col md:flex-row justify-between items-center gap-6"
+              >
+                <div class="flex items-center gap-4">
+                  <div class="text-primary size-6">
+                    <svg
+                      fill="currentColor"
+                      viewbox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <p
+                    class="text-sm font-medium text-text-muted-light dark:text-text-muted-dark"
+                  >
+                    © 2024 Sana AI. All rights reserved.
+                  </p>
+                </div>
+                <div class="flex items-center gap-6">
+                  <a
+                    class="text-sm text-text-muted-light dark:text-text-muted-dark hover:text-primary"
+                    href="#"
+                    >Terms of Service</a
+                  >
+                  <a
+                    class="text-sm text-text-muted-light dark:text-text-muted-dark hover:text-primary"
+                    href="#"
+                    >Privacy Policy</a
+                  >
+                  <a
+                    class="text-sm text-text-muted-light dark:text-text-muted-dark hover:text-primary"
+                    href="#"
+                    >Contact Us</a
+                  >
+                </div>
+              </div>
+            </footer>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

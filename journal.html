@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Sana - Personal Journal</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "rgb(255, 174, 137)",
+              peach: "#FFDAB9",
+              orange: "#FAB48A",
+              "background-light": "#F9F9F9",
+              "background-dark": "#10221c",
+              "text-primary": "#4A4A4A",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            keyframes: {
+              fadeInUp: {
+                "0%": { opacity: "0", transform: "translateY(20px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              gradientFlow: {
+                "0%, 100%": { backgroundPosition: "0% 50%" },
+                "50%": { backgroundPosition: "100% 50%" },
+              },
+            },
+            animation: {
+              fadeInUp: "fadeInUp 0.6s ease-out forwards",
+              gradientFlow: "gradientFlow 10s ease infinite",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+
+      /* Soft gradient background animation */
+      body {
+        background: linear-gradient(120deg, #fefefe, #e8fff5, #fff1e6);
+        background-size: 300% 300%;
+        animation: gradientFlow 12s ease infinite;
+      }
+
+      /* Glow on hover for cards */
+      .hover-glow:hover {
+        box-shadow: 0 0 12px rgba(168, 213, 186, 0.7);
+        transform: translateY(-2px);
+        transition: all 0.3s ease;
+      }
+
+      /* Smooth fade-in on content */
+      .fade-section {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.7s ease forwards;
+      }
+    </style>
+  </head>
+
+  <body
+    class="font-display text-text-primary bg-background-light dark:bg-background-dark"
+  >
+    <div class="flex min-h-screen w-full flex-col">
+      <!-- HEADER -->
+      <header
+        class="sticky top-0 z-10 flex w-full items-center justify-between border-b border-gray-200 bg-white/70 p-4 backdrop-blur-md shadow-sm animate-fadeInUp"
+      >
+        <div class="flex items-center gap-4">
+          <a href="index3.html">
+            <div class="size-6 text-primary">
+              <svg
+                fill="none"
+                viewBox="0 0 48 48"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  clip-rule="evenodd"
+                  d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+          </a>
+          <h1
+            class="text-2xl font-bold text-text-primary-light dark:text-text-primary-dark"
+          >
+            Sana
+          </h1>
+        </div>
+
+        <nav class="hidden items-center gap-6 md:flex">
+          <a
+            class="text-base font-medium text-gray-600 hover:text-primary transition-all"
+            href="stdntdashb.html"
+            >Dashboard</a
+          >
+          <a
+            class="text-base font-medium text-primary hover:text-primary transition-all"
+            href="journal.html"
+            >Journal</a
+          >
+          <a
+            class="text-base font-medium text-gray-600 hover:text-primary transition-all"
+            href="chat.html"
+            >Chat</a
+          >
+          <a
+            class="text-base font-medium text-gray-600 hover:text-primary transition-all"
+            href="resources.html"
+            >Resources</a
+          >
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <button class="text-gray-600 hover:text-primary transition-all">
+            <span class="material-symbols-outlined">notifications</span>
+          </button>
+          <button class="hover:scale-105 transition-transform duration-200">
+            <img
+              alt="User profile picture"
+              class="h-8 w-8 rounded-full"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4WgQ1Js-YF0lRPGGhNGjYAGPZJJX6mK1_nUXhQygCQEbtx4yxaX6zb4Z9UHvoymqwBE1W6fajMst70a24w60_zMYSp5mpN-PVfyu-br-Ydwbisq1By0VrPcZXVsAFt5oCKOel2bmbbTACYeVFIVIUoLnmcJUC7TGsGQQQevXQiQCRM2zngpjkpIyF6BEIRsNSd9EC0bvuThsi1wcwYW3U1H9-MhfSOhNY57Yr4qPwXdczYLxjMAII1T2Dpvb6uqbFNT_rUUgWcA"
+            />
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN -->
+      <main class="flex flex-1 w-full">
+        <aside
+          class="hidden w-80 flex-shrink-0 border-r border-gray-200 bg-white/80 p-6 backdrop-blur-sm fade-section md:block"
+        >
+          <h2 class="text-xl font-bold tracking-tight text-text-primary">
+            Past Entries
+          </h2>
+          <div class="relative mt-4">
+            <span
+              class="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+              >calendar_today</span
+            >
+            <input
+              class="form-input w-full rounded-lg border-gray-300 bg-background-light pl-10 text-text-primary focus:border-primary focus:ring-peach"
+              type="date"
+              value="2023-10-27"
+            />
+          </div>
+          <div
+            class="mt-6 space-y-3 overflow-y-auto"
+            style="max-height: calc(100vh - 180px)"
+          >
+            <a
+              class="block rounded-lg border border-gray-200 bg-white p-4 shadow-sm hover-glow transition-all"
+              href="#"
+            >
+              <p class="text-sm font-medium text-gray-500">October 26, 2023</p>
+              <h3 class="font-semibold text-text-primary">
+                Feeling Overwhelmed
+              </h3>
+              <p class="mt-1 text-sm text-gray-600 line-clamp-2">
+                Today was really tough with midterms approaching...
+              </p>
+            </a>
+
+            <a
+              class="block rounded-lg border-2 border-primary bg-peach/30 p-4 shadow-sm hover-glow"
+              href="#"
+            >
+              <p class="text-sm font-medium text-gray-500">October 27, 2023</p>
+              <h3 class="font-semibold text-text-primary">A Moment of Calm</h3>
+              <p class="mt-1 text-sm text-gray-600 line-clamp-2">
+                I took a walk by the campus lake this afternoon...
+              </p>
+            </a>
+          </div>
+        </aside>
+
+        <div class="flex-1 p-6 md:p-10 fade-section">
+          <div class="mx-auto h-full max-w-4xl">
+            <div
+              class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center"
+            >
+              <div>
+                <h1
+                  class="text-3xl font-black tracking-tight text-text-primary md:text-4xl"
+                >
+                  Your Private Journal
+                </h1>
+                <p class="mt-2 text-base text-gray-500">
+                  A safe space for your thoughts and feelings.
+                </p>
+              </div>
+              <p class="text-lg font-medium text-gray-600">
+                Friday, October 27
+              </p>
+            </div>
+
+            <div
+              class="mt-8 flex h-full min-h-[500px] flex-col rounded-xl border border-gray-200 bg-white shadow-sm hover-glow transition-all"
+            >
+              <div class="flex-1 p-6">
+                <textarea
+                  class="h-full w-full resize-none border-0 p-0 text-base text-text-primary placeholder-gray-400 focus:ring-0"
+                  placeholder="What's on your mind today?"
+                >
+I took a walk by the campus lake this afternoon and it really helped clear my head...
+                </textarea>
+              </div>
+              <div
+                class="flex items-center justify-between rounded-b-xl border-t border-gray-200 bg-gray-50 p-4"
+              >
+                <div class="flex items-center gap-2 text-sm text-gray-500">
+                  <span class="material-symbols-outlined text-base">lock</span>
+                  <span>Your entries are private and secure.</span>
+                </div>
+                <button
+                  class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-gradient-to-r from-peach to-primary text-gray-800 text-base font-bold shadow-md transform transition-all hover:scale-105 hover:shadow-lg focus:outline-none"
+                >
+                  Save Entry
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Sana - AI Mental Health Chat</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-green": "#2A9D8F",
+              "primary-orange": "#E76F51",
+              "accent-peach": "#F4A261",
+              "background-light": "#FFFAF7", // Lighter peach background
+              "surface-light": "#FFFFFF",
+              "border-light": "#FEECE2", // Soft peach border
+              "text-primary-light": "#2D3748", // Darker text for readability
+              "text-secondary-light": "#718096", // Lighter grey for secondary text
+              "user-message-bg": "#2A9D8F", // primary-green
+              "sana-message-bg": "#FEECE2", // Soft peach
+              "button-peach": "#FFE4D6", // Lighter peach for buttons
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.75rem",
+              lg: "1rem",
+              xl: "1.5rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-background-light font-display">
+    <div class="flex h-screen w-full text-text-primary-light">
+      <aside
+        class="flex flex-col w-72 bg-surface-light p-4 shrink-0 border-r border-border-light"
+      >
+        <div class="flex items-center gap-3 mb-8 px-2">
+          <a href="stdntdashb.html">
+            <svg
+              class="size-6 text-primary-green"
+              fill="none"
+              viewBox="0 0 48 48"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                clip-rule="evenodd"
+                d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z"
+                fill="currentColor"
+                fill-rule="evenodd"
+              ></path>
+            </svg>
+          </a>
+          <h1 class="text-text-primary-light text-xl font-bold">Sana</h1>
+        </div>
+        <div class="flex flex-col gap-4 flex-grow">
+          <button
+            class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary-green text-white text-sm font-bold leading-normal tracking-[0.015em] gap-2 hover:bg-primary-green/90 transition-colors"
+          >
+            <span class="material-symbols-outlined text-lg">add_circle</span>
+            <span class="truncate">New Chat</span>
+          </button>
+          <div class="flex flex-col gap-1">
+            <p
+              class="text-text-secondary-light text-xs font-semibold uppercase px-3 pt-2"
+            >
+              Recent Chats
+            </p>
+            <a
+              class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-button-peach"
+              href="#"
+            >
+              <span class="material-symbols-outlined text-lg text-primary-green"
+                >chat</span
+              >
+              <p
+                class="text-text-primary-light text-sm font-medium leading-normal"
+              >
+                Today's Check-in
+              </p>
+            </a>
+            <a
+              class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-background-light transition-colors"
+              href="#"
+            >
+              <span
+                class="material-symbols-outlined text-lg text-text-secondary-light"
+                >chat</span
+              >
+              <p
+                class="text-text-primary-light text-sm font-medium leading-normal"
+              >
+                Talking about exams
+              </p>
+            </a>
+            <a
+              class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-background-light transition-colors"
+              href="#"
+            >
+              <span
+                class="material-symbols-outlined text-lg text-text-secondary-light"
+                >chat</span
+              >
+              <p
+                class="text-text-primary-light text-sm font-medium leading-normal"
+              >
+                Feeling overwhelmed
+              </p>
+            </a>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-3 py-2 px-3">
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+              data-alt="User avatar with a gradient background"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDJxjNCWaageqt_bEEUTRF0VGBI1KmgSLlmwa6Q2cKZR1lzUho54st-7808DMj8X86n8Z3ZsBRN6HxwABReYhuOT5xBDn3gUHJH-Md1zuVHW4T5gELw2rHpEicEkVTvvAnfRsXXaSwLqeYGaYLmJcdz1K2T7x-6AZjhu7urs8S9F5JdyIH4-4gUkybu5VvJMuWfiy76UT9i6Zfd-UsDjoeokPyeRinejXqTZDZ7MOA9YPlpz7t8aKOkbGMbWKw14JFFFtESz6hohA');
+              "
+            ></div>
+            <div class="flex flex-col">
+              <h2
+                class="text-text-primary-light text-base font-medium leading-normal"
+              >
+                Alex Johnson
+              </h2>
+              <p
+                class="text-text-secondary-light text-sm font-normal leading-normal"
+              >
+                University Student
+              </p>
+            </div>
+          </div>
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-background-light transition-colors"
+            href="settings.html"
+          >
+            <span
+              class="material-symbols-outlined text-lg text-text-secondary-light"
+              >settings</span
+            >
+            <p
+              class="text-text-primary-light text-sm font-medium leading-normal"
+            >
+              Settings
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-background-light transition-colors"
+            href="#"
+          >
+            <span
+              class="material-symbols-outlined text-lg text-text-secondary-light"
+              >shield</span
+            >
+            <p
+              class="text-text-primary-light text-sm font-medium leading-normal"
+            >
+              Privacy Policy
+            </p>
+          </a>
+        </div>
+      </aside>
+      <main class="flex-1 flex flex-col bg-background-light">
+        <header
+          class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-border-light px-8 py-4 shrink-0 bg-surface-light"
+        >
+          <div class="flex items-center gap-4 text-text-primary-light">
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+              data-alt="Sana AI avatar with a soft, glowing background"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBlDKJBDNAK7FhWCn-5GPUKdf-6E8R3BIlHJav62e8K4O1c1JUk8TVM4IyA_GMVr57gmRbTruR03d862dAmsg722vzRTdkj0twP8HyDqKrahH4dfb5ZSbaWdPg4L9xMNm0KS_-1AxwbBwx6dfLv-dnhJLFHv6qZswrtqgS4rg8TNDjSKKPGc1konFvwKA_TXmk7wqeVr5ehf1QWO0FurQA3akgD99tHlQLa0-HqiC4Z4MwXp9F2LrLHlDY7z-fuKgGyooWgS7Tdmw');
+              "
+            ></div>
+            <div class="flex items-center gap-2">
+              <h2
+                class="text-text-primary-light text-lg font-bold leading-tight tracking-[-0.015em]"
+              >
+                Sana
+              </h2>
+              <div
+                class="flex items-center gap-1.5 text-primary-green"
+                title="Emotion detection is active"
+              >
+                <span class="material-symbols-outlined text-base animate-pulse"
+                  >psychology</span
+                >
+                <p class="text-xs font-medium">Listening</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-1 justify-end gap-2">
+            <button
+              class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-button-peach text-primary-orange hover:bg-button-peach/80 transition-colors gap-2 text-sm font-bold leading-normal tracking-[0.015em] px-3.5"
+              title="Start Video Call"
+            >
+              <span class="material-symbols-outlined text-xl">videocam</span>
+            </button>
+            <button
+              class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-button-peach text-primary-orange hover:bg-button-peach/80 transition-colors gap-2 text-sm font-bold leading-normal tracking-[0.015em] px-3.5"
+              title="Start Voice Call"
+            >
+              <span class="material-symbols-outlined text-xl">call</span>
+            </button>
+          </div>
+        </header>
+        <div class="flex-1 overflow-y-auto p-8 space-y-6">
+          <div class="flex gap-4">
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0"
+              data-alt="Sana AI avatar with a soft, glowing background"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDrQjJdvdUJXXZ8qj0SRjQE4QJSoDoUhpRyD31T-cOECItQi6VSt9MrLPMcq_2csC95GU2tPFeZg4gjOo5jHapdGjDog-s6YLD86MfoQBEqdutBoOUUbmZHrThyiHvZL351LayOJ_xDT8uyfYLkBYmdygvfE1GPB2RLWFZ9DDSiyneaXuCew080JLCBY-JpbFtrCvd_eWk0Z_CLSOiRAobevTvDDsYt0zC-9QUAXrjwdFOnOg0MhPlfZtngI6ZQ4ekpleeMrznJvg');
+              "
+            ></div>
+            <div class="flex flex-1 flex-col items-start gap-2">
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap items-center gap-3">
+                  <p
+                    class="text-text-primary-light text-base font-bold leading-tight"
+                  >
+                    Sana
+                  </p>
+                  <p
+                    class="text-text-secondary-light text-sm font-normal leading-normal"
+                  >
+                    10:30 AM
+                  </p>
+                </div>
+                <p
+                  class="text-text-primary-light text-base font-normal leading-relaxed max-w-xl bg-sana-message-bg rounded-lg rounded-tl-none px-4 py-3"
+                >
+                  Hello, I'm Sana. How are you feeling today?
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 justify-end">
+            <div class="flex flex-1 flex-col gap-2 items-end">
+              <div class="flex flex-wrap items-center gap-3 flex-row-reverse">
+                <p
+                  class="text-text-primary-light text-base font-bold leading-tight"
+                >
+                  You
+                </p>
+                <p
+                  class="text-text-secondary-light text-sm font-normal leading-normal"
+                >
+                  10:31 AM
+                </p>
+              </div>
+              <p
+                class="text-base font-normal leading-relaxed flex max-w-xl rounded-lg rounded-tr-none px-4 py-3 bg-user-message-bg text-white"
+              >
+                I'm feeling a bit stressed about my upcoming exams.
+              </p>
+            </div>
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 shrink-0"
+              data-alt="User avatar with a gradient background"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAOQCyegq35VfIL5s5DDM_XAUQ-XDh_MSoH8kt-oXB766TX_Ga-hgCbvpaftPUYf9zCLyuuIPaQ_R5STad1jLYbRL5uDUfFra_3dOTZnP3zl1C-ndGW3mv6FmPnKNEtlRRZA_KKFEm5JO3hG8TukLDNTbweRzFM4YecCZC9seWqgR_QNtswF7NvS2PloHCvgvC729KLt9HxpY88Jf7VHmR_Mbvoxpp0UjEoQ2FOeKB7lWB4Z6Xo_41JEb0nQniNyaqcYFyQjYT30A');
+              "
+            ></div>
+          </div>
+          <div class="flex gap-4">
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0"
+              data-alt="Sana AI avatar with a soft, glowing background"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA9uyig5Xu5mOLha8aCPnkPdFoHGVuFLZLz6OkEmMbnl5KW68sYMbUu22K6Df-Vzp3wXu0NIXgsI5-AM6kaMjfCnNUdH86Zo6ce52-_CdElVmDjUmyNP3D2kmj5INOLK8MVYvCp8lPWa8KwRfeesaSdSr1Dy-BPKm6ONxUtU7Po00AKvl3THP_6kHTNf2KxDbNVdfujY4vQSYFa0R836P7wE1P6ZD5iW1ksY-uUeL0xjm0kjzE93bOsgB5-y2KV6X-MzV9m2IUstQ');
+              "
+            ></div>
+            <div class="flex flex-1 flex-col items-start gap-2">
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap items-center gap-3">
+                  <p
+                    class="text-text-primary-light text-base font-bold leading-tight"
+                  >
+                    Sana
+                  </p>
+                  <p
+                    class="text-text-secondary-light text-sm font-normal leading-normal"
+                  >
+                    10:32 AM
+                  </p>
+                </div>
+                <p
+                  class="text-text-primary-light text-base font-normal leading-relaxed max-w-xl bg-sana-message-bg rounded-lg rounded-tl-none px-4 py-3"
+                >
+                  I understand that exam periods can be very stressful. It's
+                  completely normal to feel that way. Could you tell me a bit
+                  more about what's on your mind?
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0"
+              data-alt="Sana AI avatar with a soft, glowing background"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA1AAkGSIByxBoRPyeSguArGXDZY5qy65h0BOE5Tp_0zk-Buh9c_8sojDajq_Z0looZNooIQHqmGySksiWd7oD_1JzDCAb46Zk9_zEfe9QIu2V4bWmldp3ZfjDVEDsSqvq2xJwU5x-zVIGNpBMJu2HAgGoqc4krCnWwSbVNtvkwF9yFgaSOUosCzcHL87NuevxBG-WrT-ZbWR9aGXuH29W-tiF5byy2V9lbXZlf0Sdr9mynOEBEAix-U1qA-ODCGtTqOhFbBSpA3g');
+              "
+            ></div>
+            <div class="flex flex-1 flex-col items-start gap-2">
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap items-center gap-3">
+                  <p
+                    class="text-text-primary-light text-base font-bold leading-tight"
+                  >
+                    Sana
+                  </p>
+                </div>
+                <div
+                  class="flex items-center gap-2 p-3 bg-sana-message-bg rounded-lg rounded-tl-none"
+                >
+                  <div
+                    class="size-1.5 bg-text-secondary-light rounded-full animate-[pulse_1.5s_cubic-bezier(0.4,0,0.6,1)_infinite]"
+                  ></div>
+                  <div
+                    class="size-1.5 bg-text-secondary-light rounded-full animate-[pulse_1.5s_cubic-bezier(0.4,0,0.6,1)_infinite_0.2s]"
+                  ></div>
+                  <div
+                    class="size-1.5 bg-text-secondary-light rounded-full animate-[pulse_1.5s_cubic-bezier(0.4,0,0.6,1)_infinite_0.4s]"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="px-8 pb-8 pt-4 bg-surface-light border-t border-border-light"
+        >
+          <div class="relative">
+            <textarea
+              class="w-full bg-background-light text-text-primary-light rounded-lg p-4 pr-14 resize-none focus:ring-2 focus:ring-primary-green focus:outline-none placeholder:text-text-secondary-light border border-border-light"
+              placeholder="Type your message..."
+              rows="1"
+            ></textarea>
+            <div
+              class="absolute right-3 top-1/2 -translate-y-1/2 flex gap-2 items-center"
+            >
+              <button
+                type="button"
+                class="flex items-center justify-center size-9 bg-primary-orange rounded-md text-white hover:bg-primary-orange/90 transition-colors"
+                title="Record Voice"
+                id="record-voice-btn"
+              >
+                <span class="material-symbols-outlined text-2xl">mic</span>
+              </button>
+              <button
+                class="flex items-center justify-center size-9 bg-primary-orange rounded-md text-white hover:bg-primary-orange/90 transition-colors"
+                title="Send Message"
+                type="button"
+              >
+                <span class="material-symbols-outlined text-2xl">send</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script>
+      (function () {
+        // Configuration
+        const WEBHOOK_URL =
+          "https://abudi-hub.app.n8n.cloud/webhook/381e6825-9795-417c-b7d9-7e60b2f435ec";
+        const REQUEST_TIMEOUT_MS = 15000;
+        const CHAT_API_URL = "php/chat_api.php";
+
+        let currentConversationId = null;
+
+        // Elements
+        const textarea = document.querySelector("textarea");
+        const sendBtn = document.querySelector("button[title='Send Message']");
+        const chatContainer = document.querySelector(".flex-1.overflow-y-auto");
+
+        function getCurrentTime() {
+          const now = new Date();
+          return now.toLocaleTimeString("en-US", {
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+          });
+        }
+
+        function escapeHtml(text) {
+          if (text === null || text === undefined) return "";
+          const s = String(text);
+          const map = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;",
+          };
+          return s.replace(/[&<>"']/g, (m) => map[m]);
+        }
+
+        // Convert base64 string to Blob
+        function base64ToBlob(base64, mime = "audio/webm") {
+          try {
+            const byteChars = atob(base64);
+            const byteNumbers = new Array(byteChars.length);
+            for (let i = 0; i < byteChars.length; i++) {
+              byteNumbers[i] = byteChars.charCodeAt(i);
+            }
+            const byteArray = new Uint8Array(byteNumbers);
+            return new Blob([byteArray], { type: mime });
+          } catch (e) {
+            return null;
+          }
+        }
+
+        // Save message to database
+        async function saveMessage(message, sender, isAudio = false) {
+          try {
+            const response = await fetch(CHAT_API_URL, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                message: message,
+                sender: sender,
+                conversation_id: currentConversationId,
+                is_audio: isAudio ? 1 : 0,
+              }),
+            });
+
+            if (!response.ok) {
+              console.error("Failed to save message:", response.statusText);
+              return null;
+            }
+
+            const data = await response.json();
+            if (data.success) {
+              currentConversationId = data.conversation_id;
+              return data;
+            } else {
+              console.error("API error:", data.error);
+              return null;
+            }
+          } catch (err) {
+            console.error("Error saving message:", err);
+            return null;
+          }
+        }
+
+        // Load messages from current conversation
+        async function loadMessages() {
+          if (!currentConversationId) return;
+
+          try {
+            const response = await fetch(
+              `${CHAT_API_URL}?action=get_messages&conversation_id=${currentConversationId}`
+            );
+            if (!response.ok) {
+              console.error("Failed to load messages:", response.statusText);
+              return;
+            }
+
+            const data = await response.json();
+            if (data.success && data.messages) {
+              // Clear current messages except the initial ones
+              chatContainer.innerHTML = "";
+
+              // Display all messages
+              data.messages.forEach((msg) => {
+                if (msg.sender === "user") {
+                  displayUserMessage(msg.content, msg.created_at);
+                } else {
+                  displaySanaMessage(msg.content, msg.created_at);
+                }
+              });
+            }
+          } catch (err) {
+            console.error("Error loading messages:", err);
+          }
+        }
+
+        function displayUserMessage(message, timestamp = null) {
+          const time = timestamp
+            ? new Date(timestamp).toLocaleTimeString("en-US", {
+                hour: "numeric",
+                minute: "2-digit",
+                hour12: true,
+              })
+            : getCurrentTime();
+          const messageHTML = `
+            <div class="flex items-start gap-4 justify-end">
+              <div class="flex flex-1 flex-col gap-2 items-end">
+                <div class="flex flex-wrap items-center gap-3 flex-row-reverse">
+                  <p class="text-text-primary-light text-base font-bold leading-tight">You</p>
+                  <p class="text-text-secondary-light text-sm font-normal leading-normal">${time}</p>
+                </div>
+                <p class="text-base font-normal leading-relaxed flex max-w-xl rounded-lg rounded-tr-none px-4 py-3 bg-user-message-bg text-white">${escapeHtml(
+                  message
+                )}</p>
+              </div>
+              <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 shrink-0" data-alt="User avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAOQCyegq35VfIL5s5DDM_XAUQ-XDh_MSoH8kt-oXB766TX_Ga-hgCbvpaftPUYf9zCLyuuIPaQ_R5STad1jLYbRL5uDUfFra_3dOTZnP3zl1C-ndGW3mv6FmPnKNEtlRRZA_KKFEm5JO3hG8TukLDNTbweRzFM4YecCZC9seWqgR_QNtswF7NvS2PloHCvgvC729KLt9HxpY88Jf7VHmR_Mbvoxpp0UjEoQ2FOeKB7lWB4Z6Xo_41JEb0nQniNyaqcYFyQjYT30A');"></div>
+            </div>
+          `;
+          chatContainer.insertAdjacentHTML("beforeend", messageHTML);
+          chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function displaySanaMessage(message, timestamp = null) {
+          const time = timestamp
+            ? new Date(timestamp).toLocaleTimeString("en-US", {
+                hour: "numeric",
+                minute: "2-digit",
+                hour12: true,
+              })
+            : getCurrentTime();
+          const messageHTML = `
+            <div class="flex gap-4">
+              <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0 shadow-md" data-alt="Sana avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDrQjJdvdUJXXZ8qj0SRjQE4QJSoDoUhpRyD31T-cOECItQi6VSt9MrLPMcq_2csC95GU2tPFeZg4gjOo5jHapdGjDog-s6YLD86MfoQBEqdutBoOUUbmZHrThyiHvZL351LayOJ_xDT8uyfYLkBYmdygvfE1GPB2RLWFZ9DDSiyneaXuCew080JLCBY-JpbFtrCvd_eWk0Z_CLSOiRAobevTvDDsYt0zC-9QUAXrjwdFOnOg0MhPlfZtngI6ZQ4ekpleeMrznJvg');"></div>
+              <div class="flex flex-1 flex-col items-start gap-2">
+                <div class="flex flex-col gap-3">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <p class="text-text-primary-light text-base font-bold leading-tight">Sana</p>
+                    <p class="text-text-secondary-light text-xs font-normal leading-normal">${time}</p>
+                  </div>
+                  <div class="flex items-center gap-3 max-w-xl rounded-2xl rounded-tl-none px-6 py-4 bg-gradient-to-r from-sana-message-bg to-accent-peach shadow-sm hover:shadow-md transition-shadow border border-primary-green border-opacity-20">
+                    <p class="text-text-primary-light text-base font-normal leading-relaxed">${escapeHtml(
+                      message
+                    )}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          chatContainer.insertAdjacentHTML("beforeend", messageHTML);
+          chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function addUserMessage(message) {
+          displayUserMessage(message);
+          // Save to database
+          saveMessage(message, "user", false);
+        }
+
+        function addSanaMessage(message) {
+          const messageHTML = `
+            <div class="flex gap-4">
+              <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0 shadow-md" data-alt="Sana avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDrQjJdvdUJXXZ8qj0SRjQE4QJSoDoUhpRyD31T-cOECItQi6VSt9MrLPMcq_2csC95GU2tPFeZg4gjOo5jHapdGjDog-s6YLD86MfoQBEqdutBoOUUbmZHrThyiHvZL351LayOJ_xDT8uyfYLkBYmdygvfE1GPB2RLWFZ9DDSiyneaXuCew080JLCBY-JpbFtrCvd_eWk0Z_CLSOiRAobevTvDDsYt0zC-9QUAXrjwdFOnOg0MhPlfZtngI6ZQ4ekpleeMrznJvg');"></div>
+              <div class="flex flex-1 flex-col items-start gap-2">
+                <div class="flex flex-col gap-3">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <p class="text-text-primary-light text-base font-bold leading-tight">Sana</p>
+                    <p class="text-text-secondary-light text-xs font-normal leading-normal">${getCurrentTime()}</p>
+                  </div>
+                  <p class="text-text-primary-light text-base font-normal leading-relaxed max-w-xl bg-sana-message-bg rounded-lg rounded-tl-none px-4 py-3">${escapeHtml(
+                    message
+                  )}</p>
+                </div>
+              </div>
+            </div>
+          `;
+          chatContainer.insertAdjacentHTML("beforeend", messageHTML);
+          chatContainer.scrollTop = chatContainer.scrollHeight;
+
+          // Save to database
+          saveMessage(message, "sana", false);
+        }
+
+        function addSanaTyping() {
+          const typingHTML = `
+            <div class="flex gap-4 sana-typing">
+              <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0" data-alt="Sana avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDrQjJdvdUJXXZ8qj0SRjQE4QJSoDoUhpRyD31T-cOECItQi6VSt9MrLPMcq_2csC95GU2tPFeZg4gjOo5jHapdGjDog-s6YLD86MfoQBEqdutBoOUUbmZHrThyiHvZL351LayOJ_xDT8uyfYLkBYmdygvfE1GPB2RLWFZ9DDSiyneaXuCew080JLCBY-JpbFtrCvd_eWk0Z_CLSOiRAobevTvDDsYt0zC-9QUAXrjwdFOnOg0MhPlfZtngI6ZQ4ekpleeMrznJvg');"></div>
+              <div class="flex flex-1 flex-col items-start gap-2">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center gap-2 p-3 bg-sana-message-bg rounded-lg rounded-tl-none">
+                    <div class="size-1.5 bg-text-secondary-light rounded-full animate-[pulse_1.5s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
+                    <div class="size-1.5 bg-text-secondary-light rounded-full animate-[pulse_1.5s_cubic-bezier(0.4,0,0.6,1)_infinite_0.2s]"></div>
+                    <div class="size-1.5 bg-text-secondary-light rounded-full animate-[pulse_1.5s_cubic-bezier(0.4,0,0.6,1)_infinite_0.4s]"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          chatContainer.insertAdjacentHTML("beforeend", typingHTML);
+          chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function removeLastTyping() {
+          const last = chatContainer.querySelectorAll(".sana-typing");
+          if (last.length) last[last.length - 1].remove();
+        }
+
+        // Small helper to run fetch with timeout
+        function fetchWithTimeout(
+          resource,
+          options = {},
+          timeout = REQUEST_TIMEOUT_MS
+        ) {
+          const controller = new AbortController();
+          const id = setTimeout(() => controller.abort(), timeout);
+          const merged = { ...options, signal: controller.signal };
+          return fetch(resource, merged).finally(() => clearTimeout(id));
+        }
+
+        // n8n often returns arrays/objects. Try to extract a sensible text reply.
+        function extractReply(data) {
+          if (data == null) return null;
+          // If it's a string, return it
+          if (typeof data === "string") return data;
+
+          // If it's an array, try to find a reply inside
+          if (Array.isArray(data)) {
+            // If array of strings, join them
+            if (data.every((d) => typeof d === "string"))
+              return data.join("\n");
+
+            // Common n8n shape: [ { output: '...' } ] or [ { json: { reply: '...' } } ]
+            for (const item of data) {
+              if (!item) continue;
+
+              // If item is an object with a single useful key like 'output', return it
+              if (typeof item === "object" && !Array.isArray(item)) {
+                const keys = Object.keys(item);
+                // If item has .output directly
+                if ("output" in item && item.output) return item.output;
+                // If item has .reply or .message directly
+                if ("reply" in item && item.reply) return item.reply;
+                if ("message" in item && item.message) return item.message;
+                // n8n may wrap JSON under .json
+                if (item.json) {
+                  const r = extractReply(item.json);
+                  if (r) return r;
+                }
+                // n8n sometimes wraps under .data
+                if (item.data) {
+                  const r2 = extractReply(item.data);
+                  if (r2) return r2;
+                }
+              }
+
+              // Fallback: recursively inspect the item
+              const r3 = extractReply(item);
+              if (r3) return r3;
+            }
+
+            return null;
+          }
+
+          // If object, check common keys
+          const keysToCheck = [
+            "reply",
+            "message",
+            "output",
+            "result",
+            "text",
+            "response",
+            "body",
+          ];
+          for (const k of keysToCheck) {
+            if (k in data && data[k]) return data[k];
+          }
+
+          // Handle numeric-keyed objects that are actually arrays like {"0": {...}, "1": {...}}
+          try {
+            const objKeys = Object.keys(data || {});
+            if (objKeys.length && objKeys.every((k) => /^\d+$/.test(k))) {
+              const arr = objKeys
+                .map((k) => ({ k: Number(k), v: data[k] }))
+                .sort((a, b) => a.k - b.k)
+                .map((x) => x.v);
+              return extractReply(arr);
+            }
+          } catch (e) {
+            // ignore and continue
+          }
+
+          // If object has nested "data" or "json"
+          if (data.data) return extractReply(data.data);
+          if (data.json) return extractReply(data.json);
+
+          // If object has one string value, return that
+          try {
+            const keys = Object.keys(data || {});
+            if (keys.length === 1 && typeof data[keys[0]] === "string")
+              return data[keys[0]];
+          } catch (e) {
+            // ignore
+          }
+
+          // Fallback: stringify
+          try {
+            const s = JSON.stringify(data);
+            return s === "{}" ? null : s;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        async function postToWorkflow(message) {
+          const payload =
+            typeof message === "object" ? message : { user_message: message };
+          const res = await fetchWithTimeout(WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            mode: "cors",
+          });
+
+          if (!res) throw new Error("No response received");
+          if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
+
+          const contentType = (
+            res.headers.get("content-type") || ""
+          ).toLowerCase();
+
+          // If the workflow returned audio (binary), return the blob so UI can play it directly
+          if (
+            contentType.startsWith("audio/") ||
+            contentType.includes("audio")
+          ) {
+            const blob = await res.blob();
+            return { __audio: true, blob, mime: contentType };
+          }
+
+          const text = await res.text();
+          if (!text || text.trim() === "")
+            throw new Error("Empty response from workflow");
+
+          // If content type says json or the body looks like json, parse
+          if (
+            contentType.includes("application/json") ||
+            text.trim().startsWith("{") ||
+            text.trim().startsWith("[")
+          ) {
+            try {
+              const parsed = JSON.parse(text);
+              return parsed;
+            } catch (err) {
+              throw new Error("Invalid JSON response from workflow");
+            }
+          }
+
+          // Otherwise return raw text
+          return text;
+        }
+
+        // Display a Sana audio response from a Blob
+        function addSanaAudio(blob, mime) {
+          const audioUrl = URL.createObjectURL(blob);
+          const messageHTML = `
+            <div class="flex gap-4">
+              <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0 shadow-md" data-alt="Sana avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDrQjJdvdUJXXZ8qj0SRjQE4QJSoDoUhpRyD31T-cOECItQi6VSt9MrLPMcq_2csC95GU2tPFeZg4gjOo5jHapdGjDog-s6YLD86MfoQBEqdutBoOUUbmZHrThyiHvZL351LayOJ_xDT8uyfYLkBYmdygvfE1GPB2RLWFZ9DDSiyneaXuCew080JLCBY-JpbFtrCvd_eWk0Z_CLSOiRAobevTvDDsYt0zC-9QUAXrjwdFOnOg0MhPlfZtngI6ZQ4ekpleeMrznJvg');"></div>
+              <div class="flex flex-1 flex-col items-start gap-2">
+                <div class="flex flex-col gap-3">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <p class="text-text-primary-light text-base font-bold leading-tight">Sana</p>
+                    <p class="text-text-secondary-light text-xs font-normal leading-normal">${getCurrentTime()}</p>
+                  </div>
+                  <div class="flex items-center gap-3 max-w-sm rounded-2xl rounded-tl-none px-5 py-3 bg-primary-green shadow-lg">
+                    <button class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-white text-primary-green hover:bg-opacity-90">
+                      <span class="material-symbols-outlined text-xl">play_arrow</span>
+                    </button>
+                    <audio id="audio-${Date.now()}" src="${audioUrl}" class="hidden" preload="auto"></audio>
+                    <span class="text-white text-sm font-semibold">0:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          chatContainer.insertAdjacentHTML("beforeend", messageHTML);
+          chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // Display a Sana audio response from a URL
+        function addSanaAudioUrl(url, mime = "audio/opus") {
+          const messageHTML = `
+            <div class="flex gap-4">
+              <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0 shadow-md" data-alt="Sana avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDrQjJdvdUJXXZ8qj0SRjQE4QJSoDoUhpRyD31T-cOECItQi6VSt9MrLPMcq_2csC95GU2tPFeZg4gjOo5jHapdGjDog-s6YLD86MfoQBEqdutBoOUUbmZHrThyiHvZL351LayOJ_xDT8uyfYLkBYmdygvfE1GPB2RLWFZ9DDSiyneaXuCew080JLCBY-JpbFtrCvd_eWk0Z_CLSOiRAobevTvDDsYt0zC-9QUAXrjwdFOnOg0MhPlfZtngI6ZQ4ekpleeMrznJvg');"></div>
+              <div class="flex flex-1 flex-col items-start gap-2">
+                <div class="flex flex-col gap-3">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <p class="text-text-primary-light text-base font-bold leading-tight">Sana</p>
+                    <p class="text-text-secondary-light text-xs font-normal leading-normal">${getCurrentTime()}</p>
+                  </div>
+                  <div class="flex items-center gap-3 max-w-sm rounded-2xl rounded-tl-none px-5 py-3 bg-primary-green shadow-lg">
+                    <button class="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-white text-primary-green hover:bg-opacity-90">
+                      <span class="material-symbols-outlined text-xl">play_arrow</span>
+                    </button>
+                    <audio id="audio-${Date.now()}" class="hidden" preload="none">
+                      <source src="${url}" type="${mime}">
+                      Your browser does not support the audio element.
+                    </audio>
+                    <span class="text-white text-sm font-semibold">0:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          chatContainer.insertAdjacentHTML("beforeend", messageHTML);
+          chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        async function sendMessage() {
+          const message = textarea.value.trim();
+          if (!message) return;
+
+          addUserMessage(message);
+          textarea.value = "";
+
+          // show typing indicator
+          addSanaTyping();
+
+          try {
+            console.debug("Sending to webhook:", message);
+            const result = await postToWorkflow(message);
+            console.debug("Workflow raw result:", result);
+
+            // Prefer audio responses when available
+            if (result && result.__audio && result.blob) {
+              removeLastTyping();
+              addSanaAudio(result.blob, result.mime);
+            } else if (
+              result &&
+              typeof result === "object" &&
+              result.audio_url
+            ) {
+              removeLastTyping();
+              addSanaAudioUrl(
+                result.audio_url,
+                result.audio_mime || result.mime || "audio/opus"
+              );
+            } else {
+              // Only fallback to text-to-speech if webhook didn't return audio
+              const reply = extractReply(result);
+              removeLastTyping();
+              addSanaMessage(reply);
+            }
+          } catch (err) {
+            removeLastTyping();
+            console.error("Error communicating with workflow:", err);
+            addSanaMessage(
+              "Sorry, I could not reach the workflow: " + err.message
+            );
+          }
+        }
+
+        sendBtn.addEventListener("click", sendMessage);
+        textarea.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+          }
+        });
+
+        // --- Voice Recording Logic ---
+        const recordBtn = document.getElementById("record-voice-btn");
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecording = false;
+
+        recordBtn.addEventListener("click", async () => {
+          if (isRecording) {
+            // Stop recording
+            mediaRecorder.stop();
+            recordBtn.classList.remove("bg-red-600");
+            recordBtn.title = "Record Voice";
+            isRecording = false;
+            return;
+          }
+          // Start recording
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+              audio: true,
+            });
+            mediaRecorder = new window.MediaRecorder(stream);
+            audioChunks = [];
+            mediaRecorder.ondataavailable = (e) => {
+              if (e.data.size > 0) audioChunks.push(e.data);
+            };
+            mediaRecorder.onstop = async () => {
+              const audioBlob = new Blob(audioChunks, { type: "audio/webm" });
+              const audioUrl = URL.createObjectURL(audioBlob);
+              // Show playback UI as user message
+              const audioElem = document.createElement("audio");
+              audioElem.controls = true;
+              audioElem.src = audioUrl;
+              audioElem.className = "mt-2";
+              // Add as a user message in chat
+              const messageHTML = `
+                <div class="flex items-start gap-4 justify-end">
+                  <div class="flex flex-1 flex-col gap-2 items-end">
+                    <div class="flex flex-wrap items-center gap-3 flex-row-reverse">
+                      <p class="text-text-primary-light text-base font-bold leading-tight">You</p>
+                      <p class="text-text-secondary-light text-sm font-normal leading-normal">${getCurrentTime()}</p>
+                    </div>
+                    <div class="flex items-center gap-2 max-w-xl rounded-lg rounded-tr-none px-4 py-3 bg-user-message-bg text-white">
+                      <span class="material-symbols-outlined text-2xl">mic</span>
+                      <audio controls src="${audioUrl}" class="h-8"></audio>
+                    </div>
+                  </div>
+                  <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 shrink-0" data-alt="User avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAOQCyegq35VfIL5s5DDM_XAUQ-XDh_MSoH8kt-oXB766TX_Ga-hgCbvpaftPUYf9zCLyuuIPaQ_R5STad1jLYbRL5uDUfFra_3dOTZnP3zl1C-ndGW3mv6FmPnKNEtlRRZA_KKFEm5JO3hG8TukLDNTbweRzFM4YecCZC9seWqgR_QNtswF7NvS2PloHCvgvC729KLt9HxpY88Jf7VHmR_Mbvoxpp0UjEoQ2FOeKB7lWB4Z6Xo_41JEb0nQniNyaqcYFyQjYT30A');"></div>
+                </div>
+              `;
+              chatContainer.insertAdjacentHTML("beforeend", messageHTML);
+              chatContainer.scrollTop = chatContainer.scrollHeight;
+
+              // Show Sana typing indicator
+              addSanaTyping();
+
+              // Convert audioBlob to base64
+              const toBase64 = (blob) =>
+                new Promise((resolve, reject) => {
+                  const reader = new FileReader();
+                  reader.onloadend = () => resolve(reader.result.split(",")[1]);
+                  reader.onerror = reject;
+                  reader.readAsDataURL(blob);
+                });
+              let audioBase64 = null;
+              try {
+                audioBase64 = await toBase64(audioBlob);
+              } catch (e) {
+                removeLastTyping();
+                addSanaMessage("Sorry, failed to process audio.");
+                return;
+              }
+
+              // Send audio to workflow using postToWorkflow (handles audio responses)
+              try {
+                const payload = {
+                  audio_base64: audioBase64,
+                  audio_mime: audioBlob.type,
+                  is_audio: true,
+                };
+                console.debug("Sending audio payload:", {
+                  audio_length: audioBase64.length,
+                  audio_mime: audioBlob.type,
+                  is_audio: true,
+                });
+
+                const result = await postToWorkflow(payload);
+                console.debug("Workflow raw result for audio:", result);
+
+                // Prefer audio responses when available
+                if (result && result.__audio && result.blob) {
+                  removeLastTyping();
+                  addSanaAudio(result.blob, result.mime);
+                } else if (
+                  result &&
+                  typeof result === "object" &&
+                  result.audio_url
+                ) {
+                  removeLastTyping();
+                  addSanaAudioUrl(
+                    result.audio_url,
+                    result.audio_mime || result.mime || "audio/opus"
+                  );
+                } else {
+                  // Only fallback to text-to-speech if webhook didn't return audio
+                  const reply = extractReply(result);
+                  removeLastTyping();
+                  addSanaMessage(reply);
+                }
+              } catch (err) {
+                removeLastTyping();
+                console.error("Error sending audio:", err);
+                addSanaMessage(
+                  "Sorry, I could not reach the workflow: " + err.message
+                );
+              }
+            };
+            mediaRecorder.start();
+            recordBtn.classList.add("bg-red-600");
+            recordBtn.title = "Stop Recording";
+            isRecording = true;
+          } catch (err) {
+            alert("Microphone access denied or not available.");
+          }
+        });
+
+        // Initialize - load previous messages if conversation exists
+        window.addEventListener("load", async () => {
+          // Optionally, you can start a new conversation by default
+          // or load the latest one from the database
+          // For now, we start fresh unless a conversation_id is passed via URL
+          const urlParams = new URLSearchParams(window.location.search);
+          const convId = urlParams.get("conversation_id");
+          if (convId) {
+            currentConversationId = convId;
+            await loadMessages();
+          }
+        });
+
+        // Handle New Chat button
+        const newChatBtn = document.querySelector(
+          "button:has(> .material-symbols-outlined:contains('add_circle'))"
+        );
+        if (newChatBtn) {
+          newChatBtn.addEventListener("click", () => {
+            currentConversationId = null;
+            chatContainer.innerHTML = "";
+            // Display welcome message
+            const welcomeHTML = `
+              <div class="flex gap-4">
+                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0 shadow-md" data-alt="Sana avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDrQjJdvdUJXXZ8qj0SRjQE4QJSoDoUhpRyD31T-cOECItQi6VSt9MrLPMcq_2csC95GU2tPFeZg4gjOo5jHapdGjDog-s6YLD86MfoQBEqdutBoOUUbmZHrThyiHvZL351LayOJ_xDT8uyfYLkBYmdygvfE1GPB2RLWFZ9DDSiyneaXuCew080JLCBY-JpbFtrCvd_eWk0Z_CLSOiRAobevTvDDsYt0zC-9QUAXrjwdFOnOg0MhPlfZtngI6ZQ4ekpleeMrznJvg');"></div>
+                <div class="flex flex-1 flex-col items-start gap-2">
+                  <div class="flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center gap-3">
+                      <p class="text-text-primary-light text-base font-bold leading-tight">Sana</p>
+                      <p class="text-text-secondary-light text-xs font-normal leading-normal">${getCurrentTime()}</p>
+                    </div>
+                    <p class="text-text-primary-light text-base font-normal leading-relaxed max-w-xl bg-sana-message-bg rounded-lg rounded-tl-none px-4 py-3">
+                      Hello! I'm Sana, your mental health companion. How can I help you today?
+                    </p>
+                  </div>
+                </div>
+              </div>
+            `;
+            chatContainer.insertAdjacentHTML("beforeend", welcomeHTML);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
